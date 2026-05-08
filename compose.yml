@@ -1,0 +1,13 @@
+services:
+  frontend:
+    build:
+      context: .
+      args:
+        VITE_API_URL: ${VITE_API_URL}
+        VITE_AGENT_ROUTE: ${VITE_AGENT_ROUTE}
+        VITE_TEAM_ROUTE: ${VITE_TEAM_ROUTE}
+    env_file: 
+        - .env
+    container_name: zzz_buildparty_frontend
+    ports:
+      - "3000:80"
